@@ -198,11 +198,46 @@ function detail(keep){
   document.getElementById('del').onclick=function(){var b=this;if(b.dataset.s){var id=cur.id,old=items.slice();cur=null;mode='home';if(unsub){unsub();unsub=null}Promise.all(old.map(function(i){return db.doc('events/'+id+'/items/'+i.id).delete()})).then(function(){return db.doc('events/'+id).delete()}).then(render)}else{b.dataset.s=1;b.textContent='Zeker weten? Tik nog een keer'}};
 }
 
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function makeDb(){
+  var L={},local=false;
+  function split(p){var a=p.split('/');return {col:a.slice(0,-1).join('/'),id:a[a.length-1]}}
+  function lsGet(col){try{return JSON.parse(localStorage.getItem('lm:'+col)||'{}')}catch(e){return {}}}
+  function list(col){
+    if(local){var o=lsGet(col);return Promise.resolve(Object.keys(o).map(function(k){return {id:k,data:o[k]}}))}
+    return fetch('/api/store?col='+encodeURIComponent(col),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){return j.docs})
+  }
+  function write(col,id,data){
+    if(local){var o=lsGet(col);if(data)o[id]=data;else delete o[id];try{localStorage.setItem('lm:'+col,JSON.stringify(o))}catch(e){return Promise.reject(e)}return Promise.resolve()}
+    return fetch('/api/store',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data?{op:'set',col:col,id:id,data:data}:{op:'delete',col:col,id:id})}).then(function(r){if(!r.ok)throw new Error('http '+r.status)})
+  }
+  function poll(col){
+    if(!(L[col]&&L[col].length))return Promise.resolve();
+    return list(col).then(function(docs){
+      docs.sort(function(a,b){return a.id<b.id?-1:1});
+      var key=JSON.stringify(docs);
+      L[col].slice().forEach(function(l){if(l.last===key)return;l.last=key;l.ok({docs:docs.map(function(d){return {id:d.id,data:function(){return d.data}}})})});
+    }).catch(function(e){L[col].forEach(function(l){if(!l.failed){l.failed=true;l.fail&&l.fail(e)}})});
+  }
+  setInterval(function(){if(!document.hidden)Object.keys(L).forEach(poll)},4000);
+  window.addEventListener('storage',function(){if(local)Object.keys(L).forEach(poll)});
+  function docRef(col,id){return {id:id,path:col+'/'+id,
+    set:function(data){return write(col,id,data).then(function(){poll(col)})},
+    delete:function(){return write(col,id,null).then(function(){poll(col)})}}}
+  function colRef(col){return {
+    doc:function(id){return docRef(col,id||uid())},
+    add:function(data){var id=uid();return write(col,id,data).then(function(){poll(col);return docRef(col,id)})},
+    onSnapshot:function(ok,fail){var l={ok:ok,fail:fail,last:null};(L[col]=L[col]||[]).push(l);poll(col);return function(){L[col]=L[col].filter(function(x){return x!==l})}}
+  }}
+  var api={collection:colRef,doc:function(p){var s=split(p);return docRef(s.col,s.id)}};
+  return fetch('/api/store?col=events',{cache:'no-store'}).then(function(r){local=!r.ok}).catch(function(){local=true}).then(function(){return {db:api,local:local}});
+}
+
 render();
 var tm=setTimeout(function(){loaded=true;if(mode==='home')render()},10000);
-if(window.claude&&claude.use){claude.use('db').then(function(d){
-  if(!d){clearTimeout(tm);loaded=true;render();return}
-  db=d;
+makeDb().then(function(r){
+  db=r.db;
+  if(r.local){var n=document.createElement('p');n.className='mut';n.style.cssText='text-align:center;padding:12px 16px;font-size:13px';n.textContent='Opslag is nog niet gekoppeld: afspraken staan alleen op dit apparaat.';document.body.appendChild(n)}
   db.collection('events').onSnapshot(function(s){
     clearTimeout(tm);loaded=true;
     events=s.docs.map(function(x){var e=x.data();e.id=x.id;return e}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
@@ -210,7 +245,7 @@ if(window.claude&&claude.use){claude.use('db').then(function(d){
     if(mode==='home'){var ae=document.activeElement;if(!(ae&&ae.tagName==='INPUT'))render()}
   },function(){loaded=true;if(mode==='home')render()});
   render();
-}).catch(function(){loaded=true;render()})}
+}).catch(function(){loaded=true;render()});
 })();
 </script>
 </body>
