@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let’s Meet</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f3ff;--card:#fff;--tx:#241f3a;--mut:#7a7694;--ac:#6c4bff;--ac2:#ff5fa2;--acx:#fff;--ok:#19b37a;--bd:#e7e2fa;--sh:0 8px 24px rgba(80,60,160,.10);--chip:#efeaff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15131f;--card:#201d2f;--tx:#f3f1fb;--mut:#a19cc0;--ac:#8d73ff;--ac2:#ff7ab3;--acx:#fff;--ok:#3ed39b;--bd:#322e47;--sh:0 8px 24px rgba(0,0,0,.35);--chip:#2b2740}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15131f;--card:#201d2f;--tx:#f3f1fb;--mut:#a19cc0;--ac:#8d73ff;--ac2:#ff7ab3;--acx:#fff;--ok:#3ed39b;--bd:#322e47;--sh:0 8px 24px rgba(0,0,0,.35);--chip:#2b2740}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:28px 20px 70px;border-radius:0 0 32px 32px}
+.hero .in{max-width:560px;margin:0 auto}
+.hero h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.5px}
+.hero p{margin:0;opacity:.92}
+main{max-width:560px;margin:-48px auto 0;padding:0 16px 70px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+h2{font-size:19px;margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 6px}
+input{font:inherit;color:var(--tx);background:var(--bg);border:2px solid transparent;border-radius:14px;padding:12px 14px;width:100%;outline:0}
+input:focus{border-color:var(--ac)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700}
+button:active{transform:scale(.97)}
+button.big{width:100%;padding:15px;font-size:17px;box-shadow:var(--sh)}
+button.ghost{background:none;color:var(--mut);padding:8px 4px;font-weight:600}
+button.x{background:none;color:var(--mut);padding:4px 8px;font-weight:400}
+.row{display:flex;gap:8px}.row input{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.emojis{display:flex;gap:8px;flex-wrap:wrap}
+.em{width:46px;height:46px;border-radius:14px;background:var(--chip);font-size:24px;padding:0;display:grid;place-items:center;border:2px solid transparent}
+.em.on{border-color:var(--ac);background:var(--card)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{background:var(--chip);color:var(--tx);font-weight:500;padding:7px 12px;border-radius:99px;font-size:14px}
+.ev{display:flex;gap:14px;align-items:center;cursor:pointer}
+.ev:hover{transform:translateY(-2px)}
+.ico{width:54px;height:54px;border-radius:16px;background:var(--chip);display:grid;place-items:center;font-size:28px;flex:none}
+.ev .m{flex:1;min-width:0}.ev b{display:block;font-size:17px}
+.badge{background:var(--chip);color:var(--ac);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.badge.past{color:var(--mut)}
+.prog{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--ac));border-radius:99px;transition:width .4s}
+.item{display:flex;align-items:center;gap:12px;padding:12px;margin:0 -6px;border-radius:14px}
+.item:nth-child(odd){background:var(--bg)}
+.box{width:30px;height:30px;border-radius:10px;border:2px solid var(--ac);flex:none;background:var(--card);color:#fff;padding:0;font-size:18px;display:grid;place-items:center}
+.item.done .box{background:var(--ok);border-color:var(--ok)}
+.item.done .t{text-decoration:line-through;color:var(--mut)}
+.t{flex:1;font-weight:500}.who{font-size:13px;color:var(--ok);font-weight:600;text-decoration:none;display:block}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}.empty b{display:block;font-size:38px}
+.err{color:#e0334c;font-size:14px;margin:8px 0 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.big-ico{font-size:44px;line-height:1}
+.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:16px;box-shadow:var(--sh);margin-bottom:14px}
+.tab{flex:1;background:none;color:var(--mut);padding:11px}
+.tab.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dn{font-size:12px;color:var(--mut);font-weight:700;padding:4px 0}
+.day{background:none;color:var(--tx);padding:0;height:46px;border-radius:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day i{display:block;font-size:12px;font-style:normal;line-height:1}
+.day.today{border:2px solid var(--ac)}
+.day.sel{background:var(--chip)}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;text-transform:capitalize}
+.cal-h .ghost{font-size:24px;padding:0 12px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in"><h1>🎉 Let’s Meet</h1><p>Plan het, maak de lijst, vink af wie wat meeneemt. Iedereen ziet het live.</p></div></div>
+<main id="app"></main>
+<script>
+(function(){
+var app=document.getElementById('app');
+var db=null,events=[],items=[],cur=null,unsub=null,mode='home',loaded=false,tab='lijst',cm=new Date(),sel=null;
+var draft={emoji:'🎂',list:[]};
+var EM=['🎂','🍕','🏖️','🎮','🔥','🎶','🍻','⚽'];
+var SUG=['Chips','Drinken','Ijs','Muziekbox','Bordjes & bestek','Taart','Frisdrank','Spelletjes'];
+var name='';try{name=localStorage.getItem('naam')||''}catch(e){}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function days(d){var a=new Date(d+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)}
+function badge(d){var n=days(d);if(n<0)return '<span class="badge past">geweest</span>';if(n===0)return '<span class="badge">vandaag!</span>';if(n===1)return '<span class="badge">morgen</span>';return '<span class="badge">nog '+n+' dagen</span>'}
+function fmt(d,t){return new Date(d+'T00:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})+(t?' · '+t:'')}
+function nameBox(){return '<div class="card"><label style="margin-top:0">Jouw naam (zodat vrienden zien wat jij meeneemt)</label><input id="nm" placeholder="bijv. Sanne" value="'+esc(name)+'"></div>'}
+function bindName(){var n=document.getElementById('nm');if(n)n.oninput=function(){name=n.value.trim();try{localStorage.setItem('naam',name)}catch(e){}}}
+function err(m){var p=document.querySelector('.err');if(p)p.remove();var d=document.createElement('p');d.className='err';d.textContent=m;app.appendChild(d)}
+function render(){if(mode==='new')form();else if(mode==='detail'&&cur)detail();else home()}
+
+function tabs(){return '<div class="tabs"><button class="tab'+(tab==='lijst'?' on':'')+'" data-tab="lijst">🎉 Feestjes</button><button class="tab'+(tab==='agenda'?' on':'')+'" data-tab="agenda">📅 Agenda</button></div>'}
+function evCard(e){return '<div class="card ev" data-id="'+esc(e.id)+'"><div class="ico">'+esc(e.emoji||'🎉')+'</div><div class="m"><b>'+esc(e.title)+'</b><span class="mut">'+esc(fmt(e.date,e.time))+(e.place?' · '+esc(e.place):'')+'</span></div>'+badge(e.date)+'</div>'}
+function agenda(){
+  var y=cm.getFullYear(),m=cm.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),pre=y+'-'+String(m+1).padStart(2,'0'),by={},t=new Date();
+  events.forEach(function(e){(by[e.date]=by[e.date]||[]).push(e)});
+  var h='<div class="card"><div class="cal-h"><button class="ghost" id="pm">‹</button><h2 style="margin:0">'+cm.toLocaleDateString('nl-NL',{month:'long',year:'numeric'})+'</h2><button class="ghost" id="nx">›</button></div><div class="cal">';
+  ['ma','di','wo','do','vr','za','zo'].forEach(function(d){h+='<div class="dn">'+d+'</div>'});
+  for(var i=0;i<off;i++)h+='<div></div>';
+  for(var d=1;d<=dim;d++){
+    var ds=pre+'-'+String(d).padStart(2,'0'),has=by[ds],isT=t.getFullYear()===y&&t.getMonth()===m&&t.getDate()===d;
+    h+='<button class="day'+(isT?' today':'')+(sel===ds?' sel':'')+'" data-d="'+ds+'">'+d+(has?'<i>'+esc(has[0].emoji||'🎉')+'</i>':'')+'</button>';
+  }
+  h+='</div></div>';
+  var list=sel?(by[sel]||[]):events.filter(function(e){return e.date.slice(0,7)===pre});
+  h+='<h2 style="margin:6px 4px 10px">'+(sel?esc(new Date(sel+'T00:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})):'Deze maand')+'</h2>';
+  if(!list.length)h+='<div class="card empty"><b>🌤️</b>Niks gepland'+(sel?' op deze dag':' deze maand')+'.</div>';
+  list.forEach(function(e){h+=evCard(e)});
+  if(sel)h+='<button class="big" id="newday">+ Feestje op deze dag</button>';
+  return h;
+}
+function bindAgenda(){
+  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){tab=b.getAttribute('data-tab');sel=null;render()}});
+  var p=document.getElementById('pm'),n=document.getElementById('nx');
+  if(p)p.onclick=function(){cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);sel=null;render()};
+  if(n)n.onclick=function(){cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);sel=null;render()};
+  document.querySelectorAll('.day').forEach(function(b){b.onclick=function(){var d=b.getAttribute('data-d');sel=sel===d?null:d;render()}});
+  var nd=document.getElementById('newday');if(nd)nd.onclick=function(){draft={emoji:'🎂',list:[],keep:{d:sel}};mode='new';render();window.scrollTo(0,0)};
+}
+function home(){
+  var h=tabs()+nameBox();
+  if(!db){h+='<div class="card empty"><b>🔒</b>Log in bij Claude om evenementen op te slaan en te delen.</div>'}
+  else{
+    h+='<button class="big" id="new">+ Nieuw feestje plannen</button><div style="height:14px"></div>';
+    if(tab==='agenda'&&loaded){h+=agenda()}
+    else if(!loaded)h+='<div class="empty">Laden…</div>';
+    else if(!events.length)h+='<div class="card empty"><b>🗓️</b>Nog niks gepland.<br>Maak je eerste feestje en zet er meteen een meeneem-lijstje bij.</div>';
+    if(tab!=='agenda')events.forEach(function(e){h+='<div class="card ev" data-id="'+esc(e.id)+'"><div class="ico">'+esc(e.emoji||'🎉')+'</div><div class="m"><b>'+esc(e.title)+'</b><span class="mut">'+esc(fmt(e.date,e.time))+(e.place?' · '+esc(e.place):'')+'</span></div>'+badge(e.date)+'</div>'});
+  }
+  app.innerHTML=h;bindName();
+  var b=document.getElementById('new');if(b)b.onclick=function(){draft={emoji:'🎂',list:[]};mode='new';render();window.scrollTo(0,0)};
+  document.querySelectorAll('.ev').forEach(function(el){el.onclick=function(){openEv(el.getAttribute('data-id'))}});
+  bindAgenda();
+}
+
+function form(){
+  var h=nameBox()+'<div class="card"><h2>Nieuw feestje</h2><label style="margin-top:0">Kies een icoon</label><div class="emojis">';
+  EM.forEach(function(e){h+='<button class="em'+(e===draft.emoji?' on':'')+'" data-e="'+e+'">'+e+'</button>'});
+  h+='</div><label>Wat gaan we doen?</label><input id="t" placeholder="bijv. Verjaardag van Mark"><div class="grid"><div><label>Datum</label><input id="d" type="date"></div><div><label>Tijd</label><input id="tm" type="time"></div></div><label>Waar? (optioneel)</label><input id="pl" placeholder="bijv. Bij mij thuis"></div>';
+  h+='<div class="card"><h2>🛒 Wat is er nodig?</h2><p class="mut" style="margin:0 0 10px">Zet hier alles op wat mensen kunnen meenemen.</p><div class="row"><input id="ni" placeholder="bijv. chips"><button id="add">+</button></div><div class="chips">';
+  SUG.forEach(function(s){if(draft.list.indexOf(s)<0)h+='<button class="chip" data-s="'+esc(s)+'">+ '+esc(s)+'</button>'});
+  h+='</div>';
+  draft.list.forEach(function(s,i){h+='<div class="item"><div class="t">'+esc(s)+'</div><button class="x" data-i="'+i+'">✕</button></div>'});
+  h+='</div><button class="big" id="save">Feestje opslaan 🎉</button><button class="ghost" id="cancel" style="width:100%">Annuleren</button>';
+  app.innerHTML=h;bindName();
+  var keep=draft.keep||{};['t','d','tm','pl'].forEach(function(k){if(keep[k])document.getElementById(k).value=keep[k]});
+  function snap(){draft.keep={t:v('t'),d:v('d'),tm:v('tm'),pl:v('pl')}}
+  function v(i){return document.getElementById(i).value}
+  document.querySelectorAll('.em').forEach(function(b){b.onclick=function(){snap();draft.emoji=b.getAttribute('data-e');form()}});
+  var ni=document.getElementById('ni');
+  function add(x){x=(x||'').trim();if(!x)return;snap();draft.list.push(x);form();document.getElementById('ni').focus()}
+  document.getElementById('add').onclick=function(){add(ni.value)};ni.onkeydown=function(e){if(e.key==='Enter')add(ni.value)};
+  document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){add(c.getAttribute('data-s'))}});
+  document.querySelectorAll('.x').forEach(function(c){c.onclick=function(){snap();draft.list.splice(+c.getAttribute('data-i'),1);form()}});
+  document.getElementById('cancel').onclick=function(){mode='home';render()};
+  var sv=document.getElementById('save');
+  sv.onclick=function(){
+    var t=v('t').trim(),d=v('d');if(!t||!d){err('Vul minimaal een titel en een datum in.');return}
+    sv.disabled=true;var pend=ni.value.trim();if(pend)draft.list.push(pend);
+    var ref=db.collection('events').doc();
+    ref.set({title:t,date:d,time:v('tm'),place:v('pl').trim(),emoji:draft.emoji,by:name,created:Date.now()}).then(function(){
+      var id=ref.id||ref.path.split('/').pop();var c=db.collection('events/'+id+'/items');
+      return Promise.all(draft.list.map(function(s,i){return c.add({text:s,done:false,by:'',created:Date.now()+i})})).then(function(){mode='home';render()});
+    }).catch(function(){sv.disabled=false;err('Opslaan mislukt. Heb je rechten om te bewerken?')});
+  };
+}
+
+function openEv(id){
+  cur=events.find(function(e){return e.id===id});items=[];mode='detail';if(unsub)unsub();
+  unsub=db.collection('events/'+id+'/items').onSnapshot(function(s){
+    items=s.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return (a.created||0)-(b.created||0)});
+    if(mode==='detail')detail(true);
+  },function(){});
+  detail();window.scrollTo(0,0);
+}
+function detail(keep){
+  var f=keep&&document.activeElement&&document.activeElement.id==='ni',val=f?document.activeElement.value:'';
+  var done=items.filter(function(i){return i.done}).length,pct=items.length?Math.round(done/items.length*100):0;
+  var h='<button class="ghost" id="back">← Alle feestjes</button><div class="card"><div class="top"><div><div class="big-ico">'+esc(cur.emoji||'🎉')+'</div><h2 style="font-size:23px;margin:8px 0 2px">'+esc(cur.title)+'</h2><div class="mut">'+esc(fmt(cur.date,cur.time))+(cur.place?'<br>📍 '+esc(cur.place):'')+'</div></div>'+badge(cur.date)+'</div></div>'+nameBox();
+  h+='<div class="card"><h2>🛒 Meeneem-lijst</h2>';
+  if(items.length)h+='<div class="prog"><i style="width:'+pct+'%"></i></div><div class="mut">'+done+' van '+items.length+' geregeld</div><div style="height:8px"></div>';
+  else h+='<div class="empty"><b>📝</b>Nog niks op de lijst. Voeg hieronder iets toe!</div>';
+  items.forEach(function(i){h+='<div class="item'+(i.done?' done':'')+'" data-id="'+esc(i.id)+'"><button class="box">'+(i.done?'✓':'')+'</button><div class="t">'+esc(i.text)+(i.done?'<span class="who">'+esc(i.by?i.by+' neemt dit mee':'is geregeld')+'</span>':'')+'</div><button class="x">✕</button></div>'});
+  h+='<div class="row" style="margin-top:14px"><input id="ni" placeholder="Wat moet er nog bij?"><button id="add">+</button></div></div><button class="ghost" id="del">Feestje verwijderen</button>';
+  app.innerHTML=h;bindName();
+  document.getElementById('back').onclick=function(){cur=null;mode='home';if(unsub){unsub();unsub=null}render()};
+  var ni=document.getElementById('ni');if(f){ni.value=val;ni.focus()}
+  function add(){var t=ni.value.trim();if(!t)return;ni.value='';db.collection('events/'+cur.id+'/items').add({text:t,done:false,by:'',created:Date.now()}).catch(function(){err('Toevoegen mislukt')})}
+  document.getElementById('add').onclick=add;ni.onkeydown=function(e){if(e.key==='Enter')add()};
+  document.querySelectorAll('.item').forEach(function(el){
+    var id=el.getAttribute('data-id'),it=items.find(function(x){return x.id===id});
+    el.style.cursor='pointer';
+    el.onclick=function(ev){
+      if(ev.target.closest('.x'))return;
+      var nd=!it.done,nb=nd?name:'';
+      it.done=nd;it.by=nb;detail(true);
+      db.doc('events/'+cur.id+'/items/'+id).set({text:it.text,done:nd,by:nb,created:it.created||0}).catch(function(e){it.done=!nd;it.by='';detail(true);err('Afvinken mislukt: '+((e&&(e.message||e.code))||'onbekende fout'))});
+    };
+    el.querySelector('.x').onclick=function(ev){ev.stopPropagation();db.doc('events/'+cur.id+'/items/'+id).delete()};
+  });
+  document.getElementById('del').onclick=function(){var b=this;if(b.dataset.s){var id=cur.id,old=items.slice();cur=null;mode='home';if(unsub){unsub();unsub=null}Promise.all(old.map(function(i){return db.doc('events/'+id+'/items/'+i.id).delete()})).then(function(){return db.doc('events/'+id).delete()}).then(render)}else{b.dataset.s=1;b.textContent='Zeker weten? Tik nog een keer'}};
+}
+
+render();
+var tm=setTimeout(function(){loaded=true;if(mode==='home')render()},10000);
+if(window.claude&&claude.use){claude.use('db').then(function(d){
+  if(!d){clearTimeout(tm);loaded=true;render();return}
+  db=d;
+  db.collection('events').onSnapshot(function(s){
+    clearTimeout(tm);loaded=true;
+    events=s.docs.map(function(x){var e=x.data();e.id=x.id;return e}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+    if(cur){var c=events.find(function(e){return e.id===cur.id});if(c)cur=c}
+    if(mode==='home'){var ae=document.activeElement;if(!(ae&&ae.tagName==='INPUT'))render()}
+  },function(){loaded=true;if(mode==='home')render()});
+  render();
+}).catch(function(){loaded=true;render()})}
+})();
+</script>
+</body>
+</html>
